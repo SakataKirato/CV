@@ -1,0 +1,89 @@
+/* ===== Computer Vision lecture theme ===== */
+:root {
+  --ink: #1b1f2a;
+  --ink-soft: #5a6172;
+  --paper: #f7f5f0;
+  --rule: #e2ded4;
+  --ch-r: #d9483b;   /* 理論・定義 */
+  --ch-g: #2f9e6e;   /* 実装・実践 */
+  --ch-b: #2f6fd0;   /* 補足・演習 */
+  --accent: var(--ch-b);
+}
+
+.slidev-layout {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+/* 見出し：下にRGBの細いライン */
+.slidev-layout h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.4rem;
+  position: relative;
+}
+.slidev-layout h1::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 4.5rem; height: 4px;
+  background: linear-gradient(90deg,
+    var(--ch-r) 0 33.3%, var(--ch-g) 33.3% 66.6%, var(--ch-b) 66.6% 100%);
+}
+.slidev-layout h2 { font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+.slidev-layout h3 { font-size: 1.1rem; font-weight: 700; color: var(--ink-soft); }
+.slidev-layout strong { color: var(--ch-r); }
+.slidev-layout a { color: var(--ch-b); }
+.slidev-layout ul li::marker { color: var(--ch-b); }
+.slidev-layout code:not(pre code) {
+  background: #ebe7dd; color: var(--ink);
+  padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em;
+}
+.slidev-layout pre.shiki { border-radius: 8px; font-size: 0.85rem; }
+.slidev-layout table { font-size: 0.95rem; }
+.slidev-layout th { border-bottom: 2px solid var(--ink); }
+.slidev-layout td { border-bottom: 1px solid var(--rule); }
+
+/* 小見出し（ページ上部のラベル） */
+.kicker {
+  font-family: var(--slidev-code-font-family, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ===== Box component ===== */
+.box {
+  border-left: 4px solid var(--c);
+  background: color-mix(in srgb, var(--c) 7%, white);
+  border-radius: 0 8px 8px 0;
+  padding: 0.6rem 1rem 0.7rem;
+  margin: 0.8rem 0;
+}
+.box-label {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--c);
+  margin-bottom: 0.15rem;
+}
+.box-body > :first-child { margin-top: 0; }
+.box-body > :last-child { margin-bottom: 0; }
+.box-def  { --c: var(--ch-r); }
+.box-key  { --c: var(--ch-r); }
+.box-code { --c: var(--ch-g); }
+.box-note { --c: var(--ch-b); }
+.box-ex   { --c: var(--ch-b); }
+.box-warn { --c: #c98a12; }
+
+/* 未記入の箇所（骨組み用） */
+.box-todo {
+  --c: #9a9486;
+  background: transparent;
+  border: 1.5px dashed #c9c3b5; border-left: 4px solid #c9c3b5;
+  color: #8a8478; font-size: 0.95rem;
+}
