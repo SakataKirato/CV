@@ -33,11 +33,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # リポジトリ名の /CV/ の下で公開するので base を指定する
-      - run: pnpm run build --base /CV/
-
-      # /CV/12 のようなスライドのURLを直接開いても表示されるようにする
-      - run: cp dist/index.html dist/404.html
+      # 全チャプター（ch01.md, ch02.md, ...）を /CV/ch01/ などにビルドし、トップにチャプター一覧を作る
+      - run: pnpm run build
+        env:
+          BASE: /CV/
 
       - uses: actions/configure-pages@v5
 
