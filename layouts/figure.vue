@@ -1,6 +1,13 @@
 <script setup lang="ts">
 // 図を大きく見せるレイアウト：image に public/ 以下のパス、caption に説明
-defineProps<{ image?: string; caption?: string; source?: string }>()
+import { computed } from 'vue'
+
+const props = defineProps<{ image?: string; caption?: string; source?: string }>()
+
+// 「/」で始まるパスは public/ からの参照。GitHub Pages のように /CV/ の下で公開しても読めるよう、base を前に付ける
+const src = computed(() =>
+  props.image?.startsWith('/') ? import.meta.env.BASE_URL + props.image.slice(1) : props.image,
+)
 </script>
 
 <template>
@@ -9,7 +16,7 @@ defineProps<{ image?: string; caption?: string; source?: string }>()
     <figure>
       <div class="fig-body">
         <slot name="figure">
-          <img v-if="image" :src="image" alt="">
+          <img v-if="src" :src="src" alt="">
           <Placeholder v-else label="ここに図を配置（image: /xxx.png）" h="100%" />
         </slot>
       </div>
